@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use App\Models\Servicio;
 use App\Models\Especialista;
 use App\Models\Cita;
@@ -72,24 +73,37 @@ class AdminController extends Controller
             ]);
         }
 
-        // Borra sus citas; las pendientes también se quitan del calendario de la estilista
-        $citas = Cita::with('especialista')->where('user_id', $cliente->id)->get();
+        try {
+            $citas = Cita::with('especialista')->where('user_id', $cliente->id)->get();
 
-        foreach ($citas as $cita) {
-            if ($cita->estado === 'pendiente') {
-                try {
-                    $calendar->eliminarEvento($cita);
-                } catch (\Throwable $e) {
-                    report($e); // si Google Calendar falla, igual se elimina la clienta
+            // Quita del calendario de la estilista las citas pendientes
+            foreach ($citas as $cita) {
+                if ($cita->estado === 'pendiente') {
+                    try {
+                        $calendar->eliminarEvento($cita);
+                    } catch (\Throwable $e) {
+                        report($e); // si Google Calendar falla, se sigue con el borrado
+                    }
                 }
             }
-            $cita->delete();
+
+            // Borra todo junto: si algo falla, no se borra nada a medias
+            DB::transaction(function () use ($cliente, $citas) {
+                foreach ($citas as $cita) {
+                    $cita->delete();
+                }
+
+                ListaEspera::where('user_id', $cliente->id)->delete();
+
+                $cliente->delete();
+            });
+        } catch (\Throwable $e) {
+            report($e);
+
+            return redirect()->route('admin.clientes')->withErrors([
+                'error' => 'No se pudo eliminar la clienta. Detalle: ' . $e->getMessage(),
+            ]);
         }
-
-        // Borra sus solicitudes en la lista de espera
-        ListaEspera::where('user_id', $cliente->id)->delete();
-
-        $cliente->delete();
 
         return redirect()->route('admin.clientes')->with('success', 'Clienta eliminada 💜');
     }

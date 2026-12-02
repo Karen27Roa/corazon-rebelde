@@ -47,17 +47,6 @@
             padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold;
         }
         .tabla-scroll { overflow-x: auto; }
-        .btn-eliminar {
-            background: #fdecea; color: #c0392b; border: none;
-            padding: 6px 14px; border-radius: 20px; font-size: 12px;
-            font-weight: bold; cursor: pointer; font-family: inherit;
-        }
-        .btn-eliminar:hover { background: #f9d6d2; }
-        .alerta {
-            padding: 14px 20px; border-radius: 14px; margin-bottom: 20px; font-size: 14px;
-        }
-        .alerta-exito { background: #ece8ff; color: #6b5ca5; }
-        .alerta-error { background: #fdecea; color: #c0392b; }
     </style>
 </head>
 <body>
@@ -83,14 +72,6 @@
         <p>Personas registradas en Corazón Rebelde Nails Spa ({{ $clientes->count() }})</p>
     </div>
 
-    @if(session('success'))
-        <div class="alerta alerta-exito">{{ session('success') }}</div>
-    @endif
-
-    @if($errors->any())
-        <div class="alerta alerta-error">{{ $errors->first() }}</div>
-    @endif
-
     <div class="tabla-scroll">
         <table>
             <thead>
@@ -99,7 +80,6 @@
                     <th>Correo</th>
                     <th>Citas agendadas</th>
                     <th>Registro</th>
-                    <th>Acciones</th>
                 </tr>
             </thead>
             <tbody>
@@ -109,18 +89,10 @@
                     <td>{{ $cliente->email }}</td>
                     <td><span class="badge-citas">{{ $cliente->citas_count }}</span></td>
                     <td>{{ $cliente->created_at->format('d/m/Y') }}</td>
-                    <td>
-                        <form method="POST" action="{{ route('admin.clientes.destroy', $cliente) }}"
-                              onsubmit="return confirm(@js('¿Seguro que quieres eliminar a ' . $cliente->name . '? También se borrarán sus citas y su lista de espera. Esta acción no se puede deshacer.'))">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn-eliminar">Eliminar</button>
-                        </form>
-                    </td>
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="5" style="text-align:center; color:#aaa; padding: 30px;">
+                    <td colspan="4" style="text-align:center; color:#aaa; padding: 30px;">
                         Aún no hay clientes registrados
                     </td>
                 </tr>

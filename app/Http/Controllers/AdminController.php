@@ -62,6 +62,38 @@ class AdminController extends Controller
         return view('admin.clientes', compact('clientes'));
     }
 
+    // 🆕 Eliminar clienta (con sus citas y su lista de espera)
+    public function destroyCliente(User $cliente, GoogleCalendarService $calendar)
+    {
+        // Seguridad: solo se pueden eliminar cuentas con rol de cliente
+        if ($cliente->role !== 'cliente') {
+            return redirect()->route('admin.clientes')->withErrors([
+                'error' => 'Solo se pueden eliminar cuentas de clientas.',
+            ]);
+        }
+
+        // Borra sus citas; las pendientes también se quitan del calendario de la estilista
+        $citas = Cita::with('especialista')->where('user_id', $cliente->id)->get();
+
+        foreach ($citas as $cita) {
+            if ($cita->estado === 'pendiente') {
+                try {
+                    $calendar->eliminarEvento($cita);
+                } catch (\Throwable $e) {
+                    report($e); // si Google Calendar falla, igual se elimina la clienta
+                }
+            }
+            $cita->delete();
+        }
+
+        // Borra sus solicitudes en la lista de espera
+        ListaEspera::where('user_id', $cliente->id)->delete();
+
+        $cliente->delete();
+
+        return redirect()->route('admin.clientes')->with('success', 'Clienta eliminada 💜');
+    }
+
     public function servicios()
     {
         $servicios = Servicio::all();

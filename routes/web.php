@@ -5,7 +5,7 @@ use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\EspecialistaController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CitaController;
-use App\Http\Controllers\CitaCancelacionController; // 🆕
+use App\Http\Controllers\CitaCancelacionController; // 
 use App\Http\Controllers\ListaEsperaController;
 use App\Http\Middleware\SoloAdmin;
 
@@ -50,7 +50,7 @@ Route::get('/galeria', function () {
 
 /*
 |--------------------------------------------------------------------------
-| 🆕 CANCELAR CITA DESDE EL CORREO (enlace firmado, sin login)
+|  CANCELAR CITA DESDE EL CORREO (enlace firmado, sin login)
 |--------------------------------------------------------------------------
 */
 Route::get('/citas/{cita}/cancelar-correo', [CitaCancelacionController::class, 'confirmar'])
@@ -130,8 +130,10 @@ Route::middleware(['auth'])->group(function () {
         Route::patch('/admin/citas/{cita}/estado', [AdminController::class, 'updateEstadoCita'])->name('admin.citas.estado');
         Route::delete('/admin/citas/{cita}', [AdminController::class, 'destroyCita'])->name('admin.citas.destroy');
 
-        // 🆕 Clientes (listado para la administradora)
+        //  Clientes (listado para la administradora)
         Route::get('/admin/clientes', [AdminController::class, 'clientes'])->name('admin.clientes');
+        //  Eliminar clienta
+        Route::delete('/admin/clientes/{cliente}', [AdminController::class, 'destroyCliente'])->name('admin.clientes.destroy');
     });
 });
 

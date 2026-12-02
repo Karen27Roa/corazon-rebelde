@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use App\Models\Servicio;
 use App\Models\Especialista;
 use App\Models\Cita;
@@ -61,51 +60,6 @@ class AdminController extends Controller
         });
 
         return view('admin.clientes', compact('clientes'));
-    }
-
-    // 🆕 Eliminar clienta (con sus citas y su lista de espera)
-    public function destroyCliente(User $cliente, GoogleCalendarService $calendar)
-    {
-        // Seguridad: solo se pueden eliminar cuentas con rol de cliente
-        if ($cliente->role !== 'cliente') {
-            return redirect()->route('admin.clientes')->withErrors([
-                'error' => 'Solo se pueden eliminar cuentas de clientas.',
-            ]);
-        }
-
-        try {
-            $citas = Cita::with('especialista')->where('user_id', $cliente->id)->get();
-
-            // Quita del calendario de la estilista las citas pendientes
-            foreach ($citas as $cita) {
-                if ($cita->estado === 'pendiente') {
-                    try {
-                        $calendar->eliminarEvento($cita);
-                    } catch (\Throwable $e) {
-                        report($e); // si Google Calendar falla, se sigue con el borrado
-                    }
-                }
-            }
-
-            // Borra todo junto: si algo falla, no se borra nada a medias
-            DB::transaction(function () use ($cliente, $citas) {
-                foreach ($citas as $cita) {
-                    $cita->delete();
-                }
-
-                ListaEspera::where('user_id', $cliente->id)->delete();
-
-                $cliente->delete();
-            });
-        } catch (\Throwable $e) {
-            report($e);
-
-            return redirect()->route('admin.clientes')->withErrors([
-                'error' => 'No se pudo eliminar la clienta. Detalle: ' . $e->getMessage(),
-            ]);
-        }
-
-        return redirect()->route('admin.clientes')->with('success', 'Clienta eliminada 💜');
     }
 
     public function servicios()

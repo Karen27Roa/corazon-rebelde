@@ -1,58 +1,33 @@
 @php
-$servicios = [
+// Textos de presentación de cada categoría (encabezado, introducción y recomendaciones).
+// Los servicios, precios, duraciones y descripciones vienen del panel de administradora.
+$categorias = [
  'manicure' => ['t'=>'Manicure','ico'=>'💅','intro'=>'Manos suaves, uñas perfectas y un acabado impecable. Elige el tratamiento que mejor se adapte a ti.',
-  'puntos'=>['Productos de alta calidad y herramientas esterilizadas','Atención personalizada y relajante','Tu cita incluye hidratación final de manos'],
-  'items'=>[
-   ['Manicure tradicional','$25.000','45 min','Limado, cuidado de cutícula, hidratación y esmaltado tradicional del color que elijas.'],
-   ['Spa de manos','$45.000','1 hora','Exfoliación, mascarilla hidratante, masaje relajante y esmaltado. Ideal para consentirte.'],
-   ['Manicure ruso','$60.000','1 h 15 min','Técnica detallada de cutícula con acabado limpio y de larga duración.']]],
+  'puntos'=>['Productos de alta calidad y herramientas esterilizadas','Atención personalizada y relajante','Tu cita incluye hidratación final de manos']],
  'pedicure-spa' => ['t'=>'Pedicure Spa','ico'=>'🦶','intro'=>'Relajación total para tus pies, con exfoliación, hidratación y un esmaltado precioso.',
-  'puntos'=>['Baño de pies relajante','Exfoliación y retiro de durezas','Hidratación profunda con masaje'],
-  'items'=>[
-   ['Pedicure tradicional','$30.000','50 min','Limado, cuidado de cutículas, hidratación y esmaltado tradicional.'],
-   ['Pedicure spa','$50.000','1 h 10 min','Incluye exfoliación, mascarilla, masaje y esmaltado. Pies suaves y renovados.'],
-   ['Pedicure semipermanente','$55.000','1 h 10 min','Pedicure completo con esmaltado semipermanente que dura semanas.']]],
+  'puntos'=>['Baño de pies relajante','Exfoliación y retiro de durezas','Hidratación profunda con masaje']],
  'unas-acrilicas' => ['t'=>'Uñas Acrílicas','ico'=>'✨','intro'=>'Largo, forma y diseño a tu gusto. Uñas resistentes, elegantes y con acabado profesional.',
-  'puntos'=>['Duración aproximada de 3 a 4 semanas','Recomendamos relleno cada 15 a 21 días','La duración depende del cuidado de cada persona'],
-  'items'=>[
-   ['Acrílico en color','$90.000','2 horas','Construcción de uñas en la forma y largo que prefieras, con color liso.'],
-   ['Acrílico con diseño','$110.000','2 h 30 min','Uñas acrílicas con decoración sencilla incluida: francesa, degradé o brillos.'],
-   ['Relleno','$70.000','1 h 30 min','Mantenimiento de tus uñas acrílicas para que luzcan como nuevas.'],
-   ['Retiro de acrílico','$25.000','40 min','Retiro cuidadoso para proteger tu uña natural.']]],
+  'puntos'=>['Duración aproximada de 3 a 4 semanas','Recomendamos relleno cada 15 a 21 días','La duración depende del cuidado de cada persona']],
  'nail-art' => ['t'=>'Nail Art','ico'=>'🎨','intro'=>'Decoración personalizada con brillos, piedras y detalles únicos. Cuéntanos tu idea y la hacemos realidad.',
-  'puntos'=>['Puedes traer una foto de referencia','El valor final depende de la complejidad del diseño','Todos los diseños se aplican con cuidado y detalle'],
-  'items'=>[
-   ['Diseño sencillo','$3.000 por uña','Según diseño','Líneas, puntos, flores o detalles pequeños.'],
-   ['Efecto espejo o cromo','$15.000','20 min','Acabado brillante tipo espejo en el color que quieras.'],
-   ['Pedrería y cristales','$20.000','30 min','Aplicación de piedras y cristales para uñas de ensueño.'],
-   ['Encapsulado','$35.000','45 min','Decoración protegida dentro de la capa de gel o acrílico.']]],
+  'puntos'=>['Puedes traer una foto de referencia','El valor final depende de la complejidad del diseño','Todos los diseños se aplican con cuidado y detalle']],
  'maquillaje' => ['t'=>'Maquillaje','ico'=>'💄','fondo'=>'makeup',
   'intro'=>'Looks para cada ocasión: desde un acabado natural hasta el maquillaje perfecto para tu matrimonio o tu grado.',
   'puntos'=>['Productos de alta calidad y larga duración','Pruebas de maquillaje con cita previa','Te asesoramos según tu tipo de piel y tu vestuario'],
-  'aviso'=>'*Los valores pueden variar según el tipo de evento, el look y el número de personas. Escríbenos y te confirmamos tu cotización.',
-  'items'=>[
-   ['Natural look','$60.000','45 min','Acabado fresco y luminoso que realza tu belleza sin cargar el rostro. Ideal para el día a día.'],
-   ['Maquillaje de noche','$80.000','1 hora','Look glamuroso con más color, definición y brillo para eventos y fiestas.'],
-   ['Matrimonios y novias','$150.000','1 h 30 min','Maquillaje de larga duración para el día más especial, con prueba previa opcional.'],
-   ['Grados','$90.000','1 hora','Look elegante y duradero para que luzcas increíble en las fotos de tu graduación.'],
-   ['Quinceañeras','$100.000','1 h 15 min','Maquillaje juvenil y delicado para tu fiesta de 15 años.'],
-   ['Maquillaje social','$70.000','50 min','Para cumpleaños, cenas, reuniones y cualquier ocasión especial.']]],
+  'aviso'=>'*Los valores pueden variar según el tipo de evento, el look y el número de personas. Escríbenos y te confirmamos tu cotización.'],
  'esmaltado-semipermanente' => ['t'=>'Esmaltado Semipermanente','ico'=>'💜','intro'=>'Color y brillo que dura semanas, sin estropearse. Perfecto para lucir lindas todos los días.',
-  'puntos'=>['Secado inmediato con lámpara','Dura hasta 3 semanas','Gran variedad de colores'],
-  'items'=>[
-   ['Semipermanente en manos','$40.000','1 hora','Preparación de la uña y esmaltado semipermanente.'],
-   ['Semipermanente en pies','$45.000','1 hora','Preparación y esmaltado con acabado de larga duración.'],
-   ['Baby boomer','$55.000','1 h 15 min','Degradé suave entre rosado y blanco, elegante y natural.'],
-   ['Retiro de semipermanente','$15.000','30 min','Retiro seguro que cuida tu uña natural.']]],
+  'puntos'=>['Secado inmediato con lámpara','Dura hasta 3 semanas','Gran variedad de colores']],
  'tratamientos-spa' => ['t'=>'Tratamientos Spa','ico'=>'🌸','intro'=>'Hidratación y mimos para ti. Un momento de pausa para manos y pies.',
-  'puntos'=>['Ambiente tranquilo y cómodo','Productos hidratantes y relajantes','Se pueden combinar con tu manicure o pedicure'],
-  'items'=>[
-   ['Parafina','$35.000','30 min','Baño de parafina tibia que suaviza e hidrata profundamente.'],
-   ['Exfoliación e hidratación','$40.000','40 min','Retira células muertas y deja la piel suave y luminosa.'],
-   ['Masaje relajante','$30.000','25 min','Masaje en manos o pies para soltar la tensión.']]],
+  'puntos'=>['Ambiente tranquilo y cómodo','Productos hidratantes y relajantes','Se pueden combinar con tu manicure o pedicure']],
 ];
-abort_unless(isset($servicios[$slug]), 404);
-$s = $servicios[$slug];
+abort_unless(isset($categorias[$slug]), 404);
+$s = $categorias[$slug];
+
+// 💜 Servicios de esta categoría, tal como están en el panel de administradora
+$items = \App\Models\Servicio::where('activo', true)
+    ->where('categoria', $slug)
+    ->orderBy('precio')
+    ->get();
+
 $fondo = trim(str_repeat(($s['fondo'] ?? 'nails').' ', 10));
 $aviso = $s['aviso'] ?? '*Los valores pueden variar según el diseño, el largo y el estado de tus uñas. Escríbenos y te confirmamos tu cotización.';
 
@@ -116,6 +91,7 @@ details[open] summary::after{transform:rotate(180deg)}
 .tecnicas figure{width:190px;text-align:center}
 .tecnicas img,.tecnicas .ph{width:190px;height:230px;object-fit:cover;border:4px solid var(--oro);border-radius:6px;box-shadow:0 8px 22px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;font-size:3rem;background:var(--l100)}
 .tecnicas figcaption{margin-top:8px;font-weight:700;font-size:.85rem;text-transform:uppercase;color:var(--l700)}
+.vacio{background:#fff;border:1px dashed var(--l300);border-radius:16px;padding:24px;text-align:center;color:#6e5d8c;line-height:1.6}
 .aviso{font-size:.88rem;font-style:italic;color:#7b6a99;margin:20px 0;text-align:center}
 .acciones{text-align:center;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 footer{background:var(--l900);color:var(--l200);text-align:center;padding:26px;font-size:14px}
@@ -160,25 +136,32 @@ footer a{color:#ffe680}
     @foreach($s['puntos'] as $p)<li>{{ $p }}</li>@endforeach
   </ul>
 
-  @foreach($s['items'] as $k => $it)
+  @forelse($items as $k => $sv)
   <details @if($k==0) open @endif>
-    <summary><span>{{ $it[0] }}</span><span class="pr">{{ $it[1] }}</span></summary>
+    <summary><span>{{ $sv->nombre }}</span><span class="pr">{{ $sv->precio_formateado }}</span></summary>
     <div class="cuerpo">
-      <p>{{ $it[3] }}</p>
-      <div class="meta"><span>💜 Valor: {{ $it[1] }}</span><span>⏱ Duración: {{ $it[2] }}</span></div>
-      <a href="{{ url('/login') }}" class="btn">✦ Agendar</a>
+      @if($sv->descripcion)<p>{!! nl2br(e($sv->descripcion)) !!}</p>@endif
+      <div class="meta">
+        <span>💜 Valor: {{ $sv->precio_formateado }}</span>
+        @if($sv->duracion)<span>⏱ Duración: {{ $sv->duracion }}</span>@endif
+      </div>
+      <a href="{{ route('citas.create', ['servicio_id' => $sv->id]) }}" class="btn">✦ Agendar</a>
     </div>
   </details>
-  @endforeach
+  @empty
+  <p class="vacio">Muy pronto publicaremos los servicios de esta categoría 💜<br>Escríbenos por WhatsApp y te contamos los valores.</p>
+  @endforelse
 
+  @if($items->isNotEmpty())
   <div class="tecnicas">
-    @foreach(array_slice($s['items'],0,4) as $k => $it)
+    @foreach($items->take(4) as $k => $sv)
     <figure>
-      @if($foto($k+3)) <img src="{{ $foto($k+3) }}" alt="{{ $it[0] }}"> @else <div class="ph">{{ $s['ico'] }}</div> @endif
-      <figcaption>{{ $it[0] }}</figcaption>
+      @if($foto($k+3)) <img src="{{ $foto($k+3) }}" alt="{{ $sv->nombre }}"> @else <div class="ph">{{ $s['ico'] }}</div> @endif
+      <figcaption>{{ $sv->nombre }}</figcaption>
     </figure>
     @endforeach
   </div>
+  @endif
 
   <p class="aviso">{{ $aviso }}</p>
 

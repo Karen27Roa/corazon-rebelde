@@ -32,12 +32,12 @@
         .form-group { margin-bottom: 16px; }
         .form-group.full { grid-column: span 2; }
         label { display: block; color: #6b5ca5; font-size: 13px; font-weight: bold; margin-bottom: 6px; }
-        input, textarea {
+        input, textarea, select {
             width: 100%; padding: 12px 16px;
             border: 2px solid #e8e4f8; border-radius: 12px;
             font-size: 14px; outline: none; background: #faf9ff; transition: all 0.3s;
         }
-        input:focus, textarea:focus { border-color: #c9c2ee; box-shadow: 0 0 0 4px rgba(201,194,238,0.2); }
+        input:focus, textarea:focus, select:focus { border-color: #c9c2ee; box-shadow: 0 0 0 4px rgba(201,194,238,0.2); }
         .btn {
             background: linear-gradient(135deg, #c9c2ee, #a89fd4);
             color: white; border: none; padding: 12px 28px;
@@ -66,6 +66,11 @@
             padding: 14px 20px; border-radius: 12px; margin-bottom: 20px; font-size: 14px;
         }
         .empty { text-align: center; padding: 30px; color: #aaa; }
+        .ayuda { display: block; color: #9b8ec4; font-size: 12px; margin-top: 6px; }
+        .chip { display: inline-block; background: #ece8ff; color: #6b5ca5; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; white-space: nowrap; }
+        .chip.sin { background: #fff3cd; color: #856404; }
+        .alert-error { background: #ffe0e0; color: #c0392b; padding: 14px 20px; border-radius: 12px; margin-bottom: 20px; font-size: 14px; }
+        .modal { max-height: 90vh; overflow-y: auto; }
         .modal-overlay {
             display: none; position: fixed; top: 0; left: 0;
             width: 100%; height: 100%; background: rgba(0,0,0,0.5);
@@ -105,6 +110,9 @@
     @if(session('success'))
         <div class="alert-success">{{ session('success') }}</div>
     @endif
+    @if($errors->any())
+        <div class="alert-error">{{ $errors->first() }}</div>
+    @endif
 
     <div class="header">
         <h1>💅 Gestionar Servicios</h1>
@@ -120,12 +128,26 @@
                     <input type="text" name="nombre" placeholder="Ej: Uñas acrílicas" required>
                 </div>
                 <div class="form-group">
-                    <label>Precio</label>
-                    <input type="number" name="precio" placeholder="Ej: 50000" required>
+                    <label>Precio (en pesos, sin puntos)</label>
+                    <input type="number" name="precio" placeholder="Ej: 25000" min="0" step="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Categoría en la página</label>
+                    <select name="categoria">
+                        <option value="">— Sin categoría (no sale en la carta) —</option>
+                        @foreach(\App\Models\Servicio::CATEGORIAS as $slug => $nombreCat)
+                            <option value="{{ $slug }}">{{ $nombreCat }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Duración</label>
+                    <input type="text" name="duracion" placeholder="Ej: 45 min o 1 h 30 min" maxlength="50">
                 </div>
                 <div class="form-group full">
                     <label>Descripción</label>
                     <textarea name="descripcion" placeholder="Descripción del servicio..." rows="3"></textarea>
+                    <small class="ayuda">💡 Es lo que verán las clientas en "Ver precios y detalles". Mejor corta: 1 o 2 frases.</small>
                 </div>
             </div>
             <button type="submit" class="btn">✦ Agregar servicio</button>
@@ -141,7 +163,9 @@
             <thead>
                 <tr>
                     <th>Nombre</th>
+                    <th>Categoría</th>
                     <th>Descripción</th>
+                    <th>Duración</th>
                     <th>Precio</th>
                     <th>Acciones</th>
                 </tr>
@@ -150,11 +174,26 @@
                 @foreach($servicios as $servicio)
                 <tr>
                     <td>{{ $servicio->nombre }}</td>
+                    <td>
+                        @if($servicio->categoria && isset(\App\Models\Servicio::CATEGORIAS[$servicio->categoria]))
+                            <span class="chip">{{ \App\Models\Servicio::CATEGORIAS[$servicio->categoria] }}</span>
+                        @else
+                            <span class="chip sin">Sin categoría</span>
+                        @endif
+                    </td>
                     <td>{{ $servicio->descripcion ?? '—' }}</td>
+                    <td>{{ $servicio->duracion ?? '—' }}</td>
                     <td>${{ number_format($servicio->precio, 0, ',', '.') }}</td>
                     <td>
                         <div class="acciones">
-                            <button class="btn-editar" onclick="abrirModal({{ $servicio->id }}, '{{ addslashes($servicio->nombre) }}', '{{ addslashes($servicio->descripcion) }}', {{ $servicio->precio }})">
+                            <button type="button" class="btn-editar" onclick="abrirModal({{ \Illuminate\Support\Js::from([
+                                'id'          => $servicio->id,
+                                'nombre'      => $servicio->nombre,
+                                'descripcion' => $servicio->descripcion,
+                                'precio'      => (int) $servicio->precio,
+                                'categoria'   => $servicio->categoria,
+                                'duracion'    => $servicio->duracion,
+                            ]) }})">
                                 ✏️ Editar
                             </button>
                             <form method="POST" action="{{ route('admin.servicios.destroy', $servicio->id) }}"
@@ -184,12 +223,25 @@
                 <input type="text" name="nombre" id="editNombre" required>
             </div>
             <div class="form-group">
-                <label>Precio</label>
-                <input type="number" name="precio" id="editPrecio" required>
+                <label>Precio (en pesos, sin puntos)</label>
+                <input type="number" name="precio" id="editPrecio" min="0" step="1" required>
+            </div>
+            <div class="form-group">
+                <label>Categoría en la página</label>
+                <select name="categoria" id="editCategoria">
+                    <option value="">— Sin categoría (no sale en la carta) —</option>
+                    @foreach(\App\Models\Servicio::CATEGORIAS as $slug => $nombreCat)
+                        <option value="{{ $slug }}">{{ $nombreCat }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Duración</label>
+                <input type="text" name="duracion" id="editDuracion" placeholder="Ej: 45 min" maxlength="50">
             </div>
             <div class="form-group">
                 <label>Descripción</label>
-                <textarea name="descripcion" id="editDescripcion" rows="3"></textarea>
+                <textarea name="descripcion" id="editDescripcion" rows="4"></textarea>
             </div>
             <div class="modal-actions">
                 <button type="button" class="btn-cancelar" onclick="cerrarModal()">Cancelar</button>
@@ -200,12 +252,14 @@
 </div>
 
 <script>
-function abrirModal(id, nombre, descripcion, precio) {
+function abrirModal(s) {
     document.getElementById('modalEditar').classList.add('active');
-    document.getElementById('formEditar').action = '/admin/servicios/' + id;
-    document.getElementById('editNombre').value = nombre;
-    document.getElementById('editDescripcion').value = descripcion;
-    document.getElementById('editPrecio').value = precio;
+    document.getElementById('formEditar').action = '/admin/servicios/' + s.id;
+    document.getElementById('editNombre').value = s.nombre ?? '';
+    document.getElementById('editDescripcion').value = s.descripcion ?? '';
+    document.getElementById('editPrecio').value = s.precio ?? '';
+    document.getElementById('editCategoria').value = s.categoria ?? '';
+    document.getElementById('editDuracion').value = s.duracion ?? '';
 }
 function cerrarModal() {
     document.getElementById('modalEditar').classList.remove('active');

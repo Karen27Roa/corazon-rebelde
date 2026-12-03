@@ -74,12 +74,16 @@ class AdminController extends Controller
             'nombre'      => 'required|string|max:255',
             'descripcion' => 'nullable|string',
             'precio'      => 'required|numeric',
+            'categoria'   => 'nullable|in:' . implode(',', array_keys(Servicio::CATEGORIAS)),
+            'duracion'    => 'nullable|string|max:50',
         ]);
 
         Servicio::create([
             'nombre'      => $request->nombre,
             'descripcion' => $request->descripcion,
             'precio'      => $request->precio,
+            'categoria'   => $request->categoria,
+            'duracion'    => $request->duracion,
             'activo'      => true,
         ]);
 
@@ -191,12 +195,16 @@ class AdminController extends Controller
             'nombre'      => 'required|string|max:255',
             'precio'      => 'required|numeric',
             'descripcion' => 'nullable|string',
+            'categoria'   => 'nullable|in:' . implode(',', array_keys(Servicio::CATEGORIAS)),
+            'duracion'    => 'nullable|string|max:50',
         ]);
 
         $servicio->update([
             'nombre'      => $request->nombre,
             'precio'      => $request->precio,
             'descripcion' => $request->descripcion,
+            'categoria'   => $request->categoria,
+            'duracion'    => $request->duracion,
         ]);
 
         return redirect()->route('admin.servicios')->with('success', 'Servicio actualizado con éxito 💜');

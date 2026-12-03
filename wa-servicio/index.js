@@ -3,16 +3,29 @@ const { Client, LocalAuth } = require('whatsapp-web.js');
 const qrcode = require('qrcode-terminal');
 
 const TOKEN = process.env.WA_TOKEN || 'cambia-este-token';
+
+// Carpeta donde se guarda la vinculación de WhatsApp.
+// En el servidor viene de WA_SESSION_PATH (carpeta permanente en Dokploy);
+// en tu computador sigue usando C:\wa-sesion como antes.
+const SESION = process.env.WA_SESSION_PATH || 'C:\\wa-sesion';
+
 const app = express();
 app.use(express.json());
 
 let listo = false;
 const client = new Client({
-  authStrategy: new LocalAuth({ dataPath: 'C:\\wa-sesion' }),
-  puppeteer: { args: ['--no-sandbox', '--disable-setuid-sandbox'] },
+  authStrategy: new LocalAuth({ dataPath: SESION }),
+  puppeteer: {
+    // En el servidor usa el Chromium instalado por el Dockerfile
+    executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || undefined,
+    args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage', '--disable-gpu'],
+  },
 });
 
-client.on('qr', qr => qrcode.generate(qr, { small: true }));
+client.on('qr', qr => {
+  console.log('=== Escanea este QR con el WhatsApp del negocio ===');
+  qrcode.generate(qr, { small: true });
+});
 client.on('ready', () => { listo = true; console.log('WhatsApp listo'); });
 client.on('disconnected', () => { listo = false; console.log('Desconectado'); });
 client.initialize().catch(e => console.error('Error al iniciar:', e.message));

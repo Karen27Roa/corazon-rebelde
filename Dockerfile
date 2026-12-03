@@ -8,16 +8,10 @@ RUN npm run build
 
 FROM php:8.2-fpm
 
-# 🆕 nodejs, npm y chromium: necesarios para el servicio de WhatsApp (whatsapp-web.js)
 RUN apt-get update && apt-get install -y \
     nginx supervisor unzip git libpng-dev libonig-dev libxml2-dev libzip-dev \
-    nodejs npm chromium fonts-liberation \
     && docker-php-ext-install pdo pdo_mysql mbstring exif pcntl bcmath gd zip \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
-
-# 🆕 WhatsApp usa el Chromium del sistema en vez de descargar el suyo
-ENV PUPPETEER_SKIP_DOWNLOAD=true \
-    PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
@@ -32,9 +26,6 @@ RUN composer install --no-dev --optimize-autoloader --no-interaction \
     && echo '{"type":"service_account"}' > storage/app/google-calendar/service-account-credentials.json \
     && php artisan storage:link 2>/dev/null || true \
     && chown -R www-data:www-data storage bootstrap/cache
-
-# 🆕 Instala las dependencias del servicio de WhatsApp
-RUN cd wa-servicio && rm -rf node_modules && npm install --omit=dev
 
 COPY docker/nginx.conf /etc/nginx/sites-available/default
 COPY docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf

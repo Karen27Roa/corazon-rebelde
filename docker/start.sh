@@ -14,4 +14,12 @@ done
 php artisan optimize:clear 2>&1
 php artisan migrate --force 2>&1 || echo "WARNING: Migrations failed, continuing..."
 php artisan db:seed --class=AdminSeeder --force 2>&1 || echo "WARNING: Admin seeder failed, continuing..."
+
+# Permisos: los comandos de arriba corren como root y crean archivos que la página
+# (www-data) luego no puede escribir. Esto le devuelve el permiso a la página.
+mkdir -p /var/www/html/storage/logs
+touch /var/www/html/storage/logs/laravel.log
+chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
+chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
+
 exec supervisord -c /etc/supervisor/conf.d/supervisord.conf

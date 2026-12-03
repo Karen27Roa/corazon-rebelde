@@ -145,13 +145,20 @@ class AdminController extends Controller
             'descripcion' => 'nullable|string',
         ]);
 
-        $path = $request->file('imagen')->store('galeria', 'public');
+        try {
+            $path = $request->file('imagen')->store('galeria', 'public');
 
-        Galeria::create([
-            'servicio_id' => $request->servicio_id,
-            'imagen'      => $path,
-            'descripcion' => $request->descripcion,
-        ]);
+            Galeria::create([
+                'servicio_id' => $request->servicio_id,
+                'imagen'      => $path,
+                'descripcion' => $request->descripcion,
+            ]);
+        } catch (\Throwable $e) {
+            // 🔎 Temporal: muestra el motivo exacto del error en pantalla
+            return redirect()->route('admin.galeria')
+                ->with('success', '⚠️ No se pudo subir la imagen. Detalle: ' . $e->getMessage())
+                ->withErrors(['error' => 'No se pudo subir la imagen. Detalle: ' . $e->getMessage()]);
+        }
 
         return redirect()->route('admin.galeria')->with('success', 'Imagen subida con éxito 💜');
     }

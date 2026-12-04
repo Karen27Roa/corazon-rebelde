@@ -35,4 +35,9 @@ return [
         'negocio' => env('WA_NEGOCIO'),
     ],
 
+    // Correos por internet con Brevo (Render bloquea SMTP en el plan gratis)
+    'brevo' => [
+        'key' => env('BREVO_API_KEY'),
+    ],
+
 ];

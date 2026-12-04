@@ -14,6 +14,7 @@ done
 php artisan optimize:clear 2>&1
 php artisan migrate --force 2>&1 || echo "WARNING: Migrations failed, continuing..."
 php artisan db:seed --class=AdminSeeder --force 2>&1 || echo "WARNING: Admin seeder failed, continuing..."
+php artisan db:seed --class=ServiciosSeeder --force 2>&1 || echo "WARNING: Servicios seeder failed, continuing..."
 
 # Permisos: los comandos de arriba corren como root y crean archivos que la página
 # (www-data) luego no puede escribir. Esto le devuelve el permiso a la página.

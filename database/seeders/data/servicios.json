@@ -1,0 +1,335 @@
+[
+    {
+        "nombre": "Cambio de esmalte manos",
+        "categoria": "manicure",
+        "descripcion": "Te retiramos el esmalte anterior, limamos y damos forma a las uñas, y aplicamos base, el color que elijas y brillo final. Es para quien quiere renovar el color sin hacerse una manicura completa: no incluye trabajo de cutícula ni exfoliación.\r\n\r\nDuración aproximada: 20–30 minutos.",
+        "precio": "20000.00",
+        "duracion": "30 min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Cambio de esmalte pies",
+        "categoria": "pedicure-spa",
+        "descripcion": "Te retiramos el esmalte anterior, cortamos y limamos las uñas para darles forma, y aplicamos base, el color que elijas y brillo final. Es para quien quiere renovar el color de los pies sin hacerse un pedicure completo: no incluye remojo, trabajo de cutícula ni exfoliación de talones.\r\n\r\nDuración aproximada: 30–40 minutos.",
+        "precio": "14000.00",
+        "duracion": "30 min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Limpieza manos",
+        "categoria": "manicure",
+        "descripcion": "Remojamos tus manos, retiramos y empujamos la cutícula, limamos y damos forma a las uñas, y terminamos con crema hidratante. Es para quien quiere unas manos cuidadas y prolijas sin esmalte: se puede dejar al natural o con una capa de brillo transparente.\r\n\r\nDuración aproximada: 30–40 minutos.",
+        "precio": "17000.00",
+        "duracion": "30 min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Limpieza pies",
+        "categoria": "pedicure-spa",
+        "descripcion": "Remojamos tus pies y retiramos y empujamos la cutícula. Luego cortamos y limamos las uñas para darles forma, suavizamos talones y durezas, y terminamos con crema hidratante. Es para quien quiere unos pies cuidados y prolijos sin esmalte: se pueden dejar al natural o con una capa de brillo transparente.\r\n\r\nDuración aproximada: 40–50 minutos.",
+        "precio": "20000.00",
+        "duracion": "40min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Semipermanente + Builder Gel",
+        "categoria": "manicure",
+        "descripcion": "Preparamos la uña: retiramos la cutícula, limamos y quitamos el brillo de la superficie. Luego aplicamos builder gel para nivelar y reforzar tu uña natural, y encima el color semipermanente que elijas, sellado con lámpara UV\/LED. Es para quien tiene uñas débiles o que se quiebran y quiere un acabado más resistente y duradero, sin extensiones. Dura unas 3 semanas.\r\n\r\nDuración aproximada: 75–90 minutos.",
+        "precio": "60000.00",
+        "duracion": "90min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Semipermanente hombre",
+        "categoria": "esmaltado-semipermanente",
+        "descripcion": "Preparamos tus uñas: retiramos la cutícula, limamos y damos forma. Luego aplicamos esmalte semipermanente transparente, con acabado mate o brillante, sellado con lámpara UV\/LED. Es para quien quiere uñas prolijas, protegidas y con aspecto natural por 2 a 3 semanas, sin que se note el esmalte. También puedes elegir un color.\r\n\r\nDuración aproximada: 45 min a 1 hora",
+        "precio": "30000.00",
+        "duracion": "45 min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Pies semipermanente",
+        "categoria": "pedicure-spa",
+        "descripcion": "Remojamos tus pies, retiramos y empujamos la cutícula, cortamos y limamos las uñas para darles forma, y quitamos el brillo de la superficie. Luego aplicamos esmalte semipermanente en el color que elijas, sellado con lámpara UV\/LED. Es para quien quiere unos pies con color impecable y brillante por 3 a 4 semanas, sin descascararse.\r\n\r\nDuración aproximada: 1 hora a 1 h 15 min",
+        "precio": "50000.00",
+        "duracion": "1 hora",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Pies semipermanente hombre",
+        "categoria": "pedicure-spa",
+        "descripcion": "Remojamos tus pies, retiramos y empujamos la cutícula, y cortamos y limamos las uñas para darles forma. También suavizamos talones y durezas. Luego aplicamos esmalte semipermanente transparente, con acabado mate o brillante, sellado con lámpara UV\/LED. Es para quien quiere unos pies limpios, prolijos y con las uñas protegidas por 3 a 4 semanas, con aspecto natural. También puedes elegir un color.",
+        "precio": "35000.00",
+        "duracion": "60 min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Recubrimiento acrílico",
+        "categoria": "unas-acrilicas",
+        "descripcion": "Preparamos tus uñas: retiramos la cutícula, limamos, damos forma y quitamos el brillo de la superficie. Luego aplicamos una capa de acrílico sobre tu uña natural, sin extensiones, para reforzarla y nivelarla. Después la limamos y pulimos, y terminamos con el esmalte semipermanente que elijas. Es para quien tiene uñas débiles o que se quiebran y quiere uñas firmes, uniformes y duraderas con su largo natural. Requiere mantenimiento cada 3 semanas.\r\n\r\nDuración aproximada: 1 h 30 min a 2 horas",
+        "precio": "90000.00",
+        "duracion": "60 min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Recubrimiento poligel",
+        "categoria": "unas-acrilicas",
+        "descripcion": "Preparamos tus uñas: retiramos la cutícula, limamos, damos forma y quitamos el brillo de la superficie. Luego aplicamos poligel sobre tu uña natural, sin extensiones, para reforzarla y nivelarla. Lo curamos con lámpara UV\/LED, lo limamos, y terminamos con el esmalte semipermanente que elijas. Es para quien quiere uñas fuertes con su largo natural, con un material más liviano y flexible que el acrílico. Requiere mantenimiento cada 3 semanas.\r\n\r\nDuración aproximada: 1 h 30 min",
+        "precio": "90000.00",
+        "duracion": "90min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Dipping + semipermanente",
+        "categoria": "unas-acrilicas",
+        "descripcion": "Preparamos tus uñas: retiramos la cutícula, limamos y quitamos el brillo de la superficie. Luego aplicamos varias capas de polvo dipping sobre tu uña natural para reforzarla, y terminamos con el esmalte semipermanente que elijas, sellado con lámpara UV\/LED. Es para quien quiere uñas resistentes y un acabado duradero sin extensiones.\r\n\r\nDuración aproximada: 1 h 15 min a 1 h 30 min",
+        "precio": "75000.00",
+        "duracion": "75 min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Acrílicas",
+        "categoria": "unas-acrilicas",
+        "descripcion": "Preparamos tus uñas y les ponemos extensiones de acrílico, con molde o tip, en el largo y la forma que elijas. Luego las limamos y pulimos, y terminamos con el esmalte semipermanente que prefieras. Es para quien quiere uñas largas, resistentes y con forma perfecta. Requieren mantenimiento cada 3 semanas.\r\n\r\nDuración aproximada: 2 a 2 h 30 min",
+        "precio": "125000.00",
+        "duracion": "120 min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Poligel",
+        "categoria": "unas-acrilicas",
+        "descripcion": "Preparamos tus uñas y les ponemos extensiones de poligel con molde dual, en el largo y la forma que elijas. Las curamos con lámpara UV\/LED, las limamos, y terminamos con el esmalte semipermanente que prefieras. Es para quien quiere uñas largas y resistentes con un material más liviano, flexible y de aspecto natural. Requieren mantenimiento cada 3 semanas.\r\n\r\nDuración aproximada: 2 horas",
+        "precio": "125000.00",
+        "duracion": "120 min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Soft Gel",
+        "categoria": "unas-acrilicas",
+        "descripcion": "Preparamos tus uñas y les ponemos tips de gel suave en el largo y la forma que elijas. Los adherimos con gel y los curamos con lámpara UV\/LED, y terminamos con el esmalte semipermanente que prefieras. Es para quien quiere extensiones rápidas, livianas y cómodas, que se retiran sin dañar la uña natural.\r\n\r\nDuración aproximada: 1 h 30 min",
+        "precio": "87000.00",
+        "duracion": "90 min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Retoque de alargamiento acrílico",
+        "categoria": "unas-acrilicas",
+        "descripcion": "Limamos y retiramos el acrílico levantado o desgastado, y rellenamos con acrílico nuevo la zona que creció cerca de la cutícula. Luego corregimos la forma y el largo, pulimos, y terminamos con el esmalte semipermanente que elijas. Es para mantener tus uñas acrílicas firmes y prolijas; se recomienda cada 3 semanas.\r\n\r\nDuración aproximada: 1 h 30 min a 2 horas",
+        "precio": "90000.00",
+        "duracion": "120 min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Retoque de alargamiento poligel",
+        "categoria": "unas-acrilicas",
+        "descripcion": "Limamos y retiramos el poligel levantado o desgastado, y rellenamos con poligel nuevo la zona que creció cerca de la cutícula. Lo curamos con lámpara UV\/LED, corregimos la forma y el largo, y terminamos con el esmalte semipermanente que elijas. Es para mantener tus uñas de poligel resistentes y con buen aspecto; se recomienda cada 3 semanas.\r\n\r\nDuración aproximada: 1 h 30 min",
+        "precio": "90000.00",
+        "duracion": "90 min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Retoque de recubrimiento acrílico",
+        "categoria": "unas-acrilicas",
+        "descripcion": "Limamos el acrílico desgastado y rellenamos la zona que creció con acrílico nuevo, para nivelar y reforzar de nuevo tu uña natural. Luego pulimos y terminamos con el esmalte semipermanente que elijas. Es para mantener tu recubrimiento firme y uniforme; se recomienda cada 3 semanas.\r\n\r\nDuración aproximada: 1 h 15 min a 1 h 30 min",
+        "precio": "75000.00",
+        "duracion": "90 min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Retoque de recubrimiento poligel",
+        "categoria": "unas-acrilicas",
+        "descripcion": "Limamos el poligel desgastado y rellenamos la zona que creció con poligel nuevo. Lo curamos con lámpara UV\/LED, nivelamos, y terminamos con el esmalte semipermanente que elijas. Es para mantener tu recubrimiento liviano, fuerte y prolijo; se recomienda cada 3 semanas.\r\n\r\nDuración aproximada: 1 h 15 min",
+        "precio": "75000.00",
+        "duracion": "75 min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Retoque soft gel",
+        "categoria": "unas-acrilicas",
+        "descripcion": "Revisamos tus uñas soft gel, reemplazamos los tips levantados o rotos, y rellenamos la zona de crecimiento con gel. Luego corregimos la forma y terminamos con el esmalte semipermanente que elijas. Es para mantener tus extensiones soft gel cómodas y con buen aspecto.\r\n\r\nDuración aproximada: 1 h 15 min",
+        "precio": "75000.00",
+        "duracion": "75 min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Retiro de alargamiento",
+        "categoria": "unas-acrilicas",
+        "descripcion": "Retiramos con cuidado tus extensiones de acrílico, poligel o soft gel, combinando limado y remojo según el material, sin dañar tu uña natural. Terminamos limando, dando forma e hidratando la uña y la cutícula. Es para quien quiere descansar de las extensiones o cambiar de técnica.\r\n\r\nDuración aproximada: 45 min a 1 hora",
+        "precio": "25000.00",
+        "duracion": "60 min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Retiro de recubrimientos",
+        "categoria": "unas-acrilicas",
+        "descripcion": "Retiramos con cuidado el recubrimiento de acrílico, poligel, dipping o builder gel, combinando limado y remojo según el material, sin dañar tu uña natural. Terminamos limando, dando forma e hidratando la uña y la cutícula. Es para quien quiere dejar sus uñas al natural o preparar una nueva aplicación.\r\n\r\nDuración aproximada: 30 a 45 minutos.",
+        "precio": "20000.00",
+        "duracion": "45 min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Retiro de semipermanente",
+        "categoria": "esmaltado-semipermanente",
+        "descripcion": "Retiramos con cuidado tu esmalte semipermanente, limando la capa superior y remojando con removedor, sin dañar tu uña natural. Terminamos limando, dando forma e hidratando la uña y la cutícula. Es para quien quiere dejar sus uñas al natural o hacerse un servicio nuevo.\r\n\r\nDuración aproximada: 20 a 30 minutos.",
+        "precio": "8000.00",
+        "duracion": "30 min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Piedras",
+        "categoria": "nail-art",
+        "descripcion": "Te ponemos piedras o cristales brillantes en las uñas que elijas, fijados con gel para que duren. Es para quien quiere darle brillo y un toque elegante a su diseño.\r\n\r\nDuración aproximada: 5 minutos por uña.",
+        "precio": "2000.00",
+        "duracion": "5 min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Dijes",
+        "categoria": "nail-art",
+        "descripcion": "Te ponemos dijes decorativos en relieve (lazos, corazones, figuras metálicas, entre otros) en las uñas que elijas, fijados con gel para que queden firmes. Es para quien quiere un diseño llamativo y con personalidad.\r\n\r\nDuración aproximada: 5 minutos por uña.",
+        "precio": "2000.00",
+        "duracion": "5 min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Efectos",
+        "categoria": "nail-art",
+        "descripcion": "Aplicamos sobre el esmalte un efecto especial, como espejo, aurora, perlado, ojo de gato o glitter, para darle un acabado brillante y diferente. Es para quien quiere transformar su color con un resultado llamativo.\r\n\r\nDuración aproximada: 10 a 15 minutos.",
+        "precio": "5000.00",
+        "duracion": "15 min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Nail Art",
+        "categoria": "nail-art",
+        "descripcion": "Pintamos a mano en las uñas que elijas diseños como líneas, flores, francés, figuras o lo que imagines. El precio varía según lo complejo que sea el diseño. Es para quien quiere unas uñas únicas y personalizadas.\r\n\r\nDuración aproximada: desde 5 minutos por uña, según el diseño.",
+        "precio": "2000.00",
+        "duracion": "5 min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Maquillaje Social",
+        "categoria": "maquillaje",
+        "descripcion": "Maquillaje natural o de día, con piel luminosa y tonos suaves, para reuniones, almuerzos o eventos casuales.\r\nDuración: 45 min a 1 hora.",
+        "precio": "90000.00",
+        "duracion": "45 min a 1 hora",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Maquillaje de Noche \/ Fiesta",
+        "categoria": "maquillaje",
+        "descripcion": "Maquillaje más intenso, con ojos marcados, contorno definido y labios llamativos, para fiestas, cenas o eventos nocturnos.\r\nDuración: 1 hora a 1 h 15 min.",
+        "precio": "119997.00",
+        "duracion": "1 hora a 1:15 min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Maquillaje de Novia",
+        "categoria": "maquillaje",
+        "descripcion": "Maquillaje de alta duración y resistente al agua, pensado para fotos y para todo el día. Incluye prueba previa.\r\nDuración: 1 h 30 min a 2 horas.",
+        "precio": "180000.00",
+        "duracion": "1 h 30 min a 2 horas.",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Prueba de Maquillaje de Novia",
+        "categoria": "maquillaje",
+        "descripcion": "Sesión previa para definir el estilo, los tonos y los productos del día de la boda.\r\nVENIR SIN MAQUILLAJE",
+        "precio": "120000.00",
+        "duracion": "1 h 30 min.",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Maquillaje de Quinceañera",
+        "categoria": "maquillaje",
+        "descripcion": "Maquillaje fresco y juvenil, con acabado de larga duración, para la celebración y las fotos.",
+        "precio": "150000.00",
+        "duracion": "1 hora a 1 h 15 min.",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Maquillaje para Grados",
+        "categoria": "maquillaje",
+        "descripcion": "Maquillaje elegante y fotogénico para la ceremonia y la celebración de grado.",
+        "precio": "100000.00",
+        "duracion": "1 hora",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Maquillaje para Fotografía \/ Sesión de Fotos",
+        "categoria": "maquillaje",
+        "descripcion": "Maquillaje de acabado mate y alta cobertura que se ve impecable ante la cámara y con flash.",
+        "precio": "130000.00",
+        "duracion": "1 hora a 1 h 15 min.",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Maquillaje Artístico \/ Fantasía",
+        "categoria": "maquillaje",
+        "descripcion": "Diseños creativos para Halloween, disfraces, carnavales o pintucaritas, con colores, brillos y efectos especiales.\r\nDuración: 1 a 2 horas, según el diseño.",
+        "precio": "110000.00",
+        "duracion": "60 min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Maquillaje para Madrina \/ Dama de Honor",
+        "categoria": "maquillaje",
+        "descripcion": "Maquillaje elegante y duradero que combina con el estilo de la boda.\r\nDuración: 1 hora.",
+        "precio": "95000.00",
+        "duracion": "60 min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Maquillaje para Hombre",
+        "categoria": "maquillaje",
+        "descripcion": "Corrección de imperfecciones, unificación del tono y acabado natural y mate para eventos, fotos o grabaciones.\r\nDuración: 30 a 45 minutos.",
+        "precio": "60000.00",
+        "duracion": "45 min",
+        "imagen": null,
+        "activo": 1
+    },
+    {
+        "nombre": "Automaquillaje (Clase Personalizada)",
+        "categoria": "maquillaje",
+        "descripcion": "Clase en la que aprendes a maquillarte según tu tipo de piel y tus facciones, con los productos que tienes.\r\nDuración: 2 horas.",
+        "precio": "139998.00",
+        "duracion": "120 min",
+        "imagen": null,
+        "activo": 1
+    }
+]

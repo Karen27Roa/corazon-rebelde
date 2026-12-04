@@ -5,8 +5,9 @@ use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\EspecialistaController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CitaController;
-use App\Http\Controllers\CitaCancelacionController; // 🆕
+use App\Http\Controllers\CitaCancelacionController; // 
 use App\Http\Controllers\ListaEsperaController;
+use App\Http\Controllers\PerfilController;
 use App\Http\Middleware\SoloAdmin;
 
 /*
@@ -71,7 +72,9 @@ Route::middleware(['auth'])->group(function () {
     // Ruta genérica que usan las pantallas de Breeze (verificar correo, confirmar contraseña):
     // envía a cada usuario a su panel según su rol.
     Route::get('/dashboard', fn () => redirect('/'))->name('dashboard');
-
+            // 👤 Mis datos (cualquier usuaria puede corregir su nombre, correo, teléfono y contraseña)
+    Route::get('/mis-datos', [PerfilController::class, 'edit'])->name('perfil.edit');
+    Route::put('/mis-datos', [PerfilController::class, 'update'])->name('perfil.update');
     // =========================
     // Rutas del cliente
     // =========================

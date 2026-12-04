@@ -123,7 +123,7 @@
                 <div class="esp-left">
                     <div class="avatar">
                         @if($especialista->foto)
-                            <img src="{{ asset('storage/' . $especialista->foto) }}" alt="{{ $especialista->user->name }}">
+                            <img src="{{ foto_url( $especialista->foto) }}" alt="{{ $especialista->user->name }}">
                         @else
                             💅
                         @endif

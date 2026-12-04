@@ -15,6 +15,32 @@ use App\Services\GoogleCalendarService;
 
 class AdminController extends Controller
 {
+    // ── Fotos ──
+    // En producción (FOTOS_DISK=cloudinary) las fotos se suben a Cloudinary y se guarda
+    // la dirección completa (https://...). En local se guardan como siempre en storage/app/public.
+
+    private function guardarFoto($archivo, string $carpeta): string
+    {
+        if (config('filesystems.fotos') === 'cloudinary') {
+            $cloudinary = new \Cloudinary\Cloudinary(config('filesystems.disks.cloudinary.url'));
+            $resultado = $cloudinary->uploadApi()->upload($archivo->getRealPath(), [
+                'folder' => 'corazon-rebelde/' . $carpeta,
+            ]);
+
+            return $resultado['secure_url'];
+        }
+
+        return $archivo->store($carpeta, 'public');
+    }
+
+    private function borrarFoto(?string $ruta): void
+    {
+        // Las fotos de Cloudinary (https://...) se dejan allá; solo se borran las locales
+        if ($ruta && ! str_starts_with($ruta, 'http')) {
+            \Storage::disk('public')->delete($ruta);
+        }
+    }
+
     public function dashboard(MetricasService $metricas)
     {
         $totalCitas = Cita::count();
@@ -122,7 +148,7 @@ class AdminController extends Controller
 
         $fotoPath = null;
         if ($request->hasFile('foto')) {
-            $fotoPath = $request->file('foto')->store('especialistas', 'public');
+            $fotoPath = $this->guardarFoto($request->file('foto'), 'especialistas');
         }
 
         Especialista::create([
@@ -150,7 +176,7 @@ class AdminController extends Controller
         ]);
 
         try {
-            $path = $request->file('imagen')->store('galeria', 'public');
+            $path = $this->guardarFoto($request->file('imagen'), 'galeria');
 
             Galeria::create([
                 'servicio_id' => $request->servicio_id,
@@ -169,7 +195,7 @@ class AdminController extends Controller
 
     public function destroyGaleria(Galeria $galeria)
     {
-        \Storage::disk('public')->delete($galeria->imagen);
+        $this->borrarFoto($galeria->imagen);
         $galeria->delete();
         return redirect()->route('admin.galeria')->with('success', 'Imagen eliminada con éxito 💜');
     }
@@ -231,10 +257,8 @@ class AdminController extends Controller
         $especialista->telefono = $request->telefono;
 
         if ($request->hasFile('foto')) {
-            if ($especialista->foto) {
-                \Storage::disk('public')->delete($especialista->foto);
-            }
-            $especialista->foto = $request->file('foto')->store('especialistas', 'public');
+            $this->borrarFoto($especialista->foto);
+            $especialista->foto = $this->guardarFoto($request->file('foto'), 'especialistas');
         }
 
         $especialista->save();
@@ -244,9 +268,7 @@ class AdminController extends Controller
 
     public function destroyEspecialista(Especialista $especialista)
     {
-        if ($especialista->foto) {
-            \Storage::disk('public')->delete($especialista->foto);
-        }
+        $this->borrarFoto($especialista->foto);
         $especialista->user->delete();
         $especialista->delete();
 

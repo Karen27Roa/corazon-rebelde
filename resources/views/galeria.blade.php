@@ -168,8 +168,8 @@
     <div class="galeria-grid" id="galeriaGrid">
         @forelse($imagenes as $imagen)
         <div class="galeria-item" data-servicio="{{ $imagen->servicio_id }}"
-             onclick="abrirModal('{{ asset('storage/' . $imagen->imagen) }}', '{{ $imagen->servicio->nombre }}', '{{ $imagen->descripcion ?? '' }}')">
-            <img src="{{ asset('storage/' . $imagen->imagen) }}" alt="{{ $imagen->descripcion }}">
+             onclick="abrirModal('{{ foto_url( $imagen->imagen) }}', '{{ $imagen->servicio->nombre }}', '{{ $imagen->descripcion ?? '' }}')">
+            <img src="{{ foto_url( $imagen->imagen) }}" alt="{{ $imagen->descripcion }}">
             <div class="galeria-item-info">
                 <h4>{{ $imagen->servicio->nombre }}</h4>
                 <p>{{ $imagen->descripcion ?? 'Trabajo realizado con amor 💜' }}</p>

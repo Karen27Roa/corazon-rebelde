@@ -138,7 +138,7 @@
         <div class="galeria-grid">
             @foreach($imagenes as $imagen)
             <div class="galeria-item">
-                <img src="{{ asset('storage/' . $imagen->imagen) }}" alt="{{ $imagen->descripcion }}">
+                <img src="{{ foto_url( $imagen->imagen) }}" alt="{{ $imagen->descripcion }}">
                 <div class="galeria-item-info">
                     <p>{{ $imagen->servicio->nombre }}</p>
                     <span>{{ $imagen->descripcion ?? 'Sin descripción' }}</span>
